@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- Ícone do tempo à esquerda -->
+    <ImageView
+        android:id="@+id/weatherImage"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:contentDescription="@string/weather_icon"
+        android:src="@drawable/clear_day"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Área de dados à direita -->
+    <EditText
+        android:id="@+id/latitudeInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/latitude"
+        android:inputType="numberDecimal|numberSigned"
+        android:background="@android:color/white"
+        android:padding="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/weatherImage"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp" />
+
+    <EditText
+        android:id="@+id/longitudeInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/longitude"
+        android:inputType="numberDecimal|numberSigned"
+        android:background="@android:color/white"
+        android:padding="8dp"
+        app:layout_constraintTop_toBottomOf="@id/latitudeInput"
+        app:layout_constraintStart_toStartOf="@id/latitudeInput"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/latitudeLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/latitude"
+        android:padding="6dp"
+        android:background="@color/labelBg"
+        app:layout_constraintTop_toBottomOf="@id/longitudeInput"
+        app:layout_constraintStart_toStartOf="@id/latitudeInput"
+        app:layout_constraintEnd_toStartOf="@id/latitudeValue"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/latitudeValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="38.076"
+        android:padding="6dp"
+        android:background="@color/valueBg"
+        app:layout_constraintTop_toTopOf="@id/latitudeLabel"
+        app:layout_constraintStart_toEndOf="@id/latitudeLabel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/longitudeLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/longitude"
+        android:padding="6dp"
+        android:background="@color/labelBg"
+        app:layout_constraintTop_toBottomOf="@id/latitudeLabel"
+        app:layout_constraintStart_toStartOf="@id/latitudeLabel"
+        app:layout_constraintEnd_toStartOf="@id/longitudeValue"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/longitudeValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="-9.12"
+        android:padding="6dp"
+        android:background="@color/valueBg"
+        app:layout_constraintTop_toTopOf="@id/longitudeLabel"
+        app:layout_constraintStart_toEndOf="@id/longitudeLabel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/pressureLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/sea_level_pressure"
+        android:padding="6dp"
+        android:background="@color/labelBg"
+        app:layout_constraintTop_toBottomOf="@id/longitudeLabel"
+        app:layout_constraintStart_toStartOf="@id/longitudeLabel"
+        app:layout_constraintEnd_toStartOf="@id/pressureValue"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/pressureValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="--"
+        android:padding="6dp"
+        android:background="@color/valueBg"
+        app:layout_constraintTop_toTopOf="@id/pressureLabel"
+        app:layout_constraintStart_toEndOf="@id/pressureLabel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/windDirectionLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/wind_direction"
+        android:padding="6dp"
+        android:background="@color/labelBg"
+        app:layout_constraintTop_toBottomOf="@id/pressureLabel"
+        app:layout_constraintStart_toStartOf="@id/pressureLabel"
+        app:layout_constraintEnd_toStartOf="@id/windDirectionValue"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/windDirectionValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="--"
+        android:padding="6dp"
+        android:background="@color/valueBg"
+        app:layout_constraintTop_toTopOf="@id/windDirectionLabel"
+        app:layout_constraintStart_toEndOf="@id/windDirectionLabel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/windSpeedLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/wind_speed"
+        android:padding="6dp"
+        android:background="@color/labelBg"
+        app:layout_constraintTop_toBottomOf="@id/windDirectionLabel"
+        app:layout_constraintStart_toStartOf="@id/windDirectionLabel"
+        app:layout_constraintEnd_toStartOf="@id/windSpeedValue"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/windSpeedValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="--"
+        android:padding="6dp"
+        android:background="@color/valueBg"
+        app:layout_constraintTop_toTopOf="@id/windSpeedLabel"
+        app:layout_constraintStart_toEndOf="@id/windSpeedLabel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/temperatureLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/temperature"
+        android:padding="6dp"
+        android:background="@color/labelBg"
+        app:layout_constraintTop_toBottomOf="@id/windSpeedLabel"
+        app:layout_constraintStart_toStartOf="@id/windSpeedLabel"
+        app:layout_constraintEnd_toStartOf="@id/temperatureValue"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/temperatureValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="--"
+        android:padding="6dp"
+        android:background="@color/valueBg"
+        app:layout_constraintTop_toTopOf="@id/temperatureLabel"
+        app:layout_constraintStart_toEndOf="@id/temperatureLabel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/timeLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/time"
+        android:padding="6dp"
+        android:background="@color/labelBg"
+        app:layout_constraintTop_toBottomOf="@id/temperatureLabel"
+        app:layout_constraintStart_toStartOf="@id/temperatureLabel"
+        app:layout_constraintEnd_toStartOf="@id/timeValue"
+        android:layout_marginTop="6dp" />
+
+    <TextView
+        android:id="@+id/timeValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="--"
+        android:padding="6dp"
+        android:background="@color/valueBg"
+        app:layout_constraintTop_toTopOf="@id/timeLabel"
+        app:layout_constraintStart_toEndOf="@id/timeLabel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/updateButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/update"
+        app:layout_constraintTop_toBottomOf="@id/timeLabel"
+        app:layout_constraintStart_toStartOf="@id/timeLabel"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,69 @@
+package com.example.coolweatherapp
+
+// Classe principal da resposta da API
+data class WeatherData(
+    val latitude: Double,
+    val longitude: Double,
+    val timezone: String,
+    val current: CurrentWeather,
+    val hourly: Hourly
+)
+
+// Dados atuais do tempo
+data class CurrentWeather(
+    val time: String,
+    val temperature_2m: Double,
+    val wind_speed_10m: Double,
+    val wind_direction_10m: Double,
+    val weather_code: Int,
+    val is_day: Int
+)
+
+// Dados horários
+data class Hourly(
+    val time: List<String>,
+    val pressure_msl: List<Double>
+)
+
+// Enum para ligar weather code -> nome da imagem
+enum class WMO_WeatherCode(val code: Int, val image: String) {
+    CLEAR_SKY(0, "clear_"),
+    MAINLY_CLEAR(1, "mostly_clear_"),
+    PARTLY_CLOUDY(2, "partly_cloudy_"),
+    OVERCAST(3, "cloudy"),
+    FOG(45, "fog"),
+    DEPOSITING_RIME_FOG(48, "fog"),
+    DRIZZLE_LIGHT(51, "drizzle"),
+    DRIZZLE_MODERATE(53, "drizzle"),
+    DRIZZLE_DENSE(55, "drizzle"),
+    FREEZING_DRIZZLE_LIGHT(56, "freezing_drizzle"),
+    FREEZING_DRIZZLE_DENSE(57, "freezing_drizzle"),
+    RAIN_SLIGHT(61, "rain_light"),
+    RAIN_MODERATE(63, "rain"),
+    RAIN_HEAVY(65, "rain_heavy"),
+    FREEZING_RAIN_LIGHT(66, "freezing_rain_light"),
+    FREEZING_RAIN_HEAVY(67, "freezing_rain_heavy"),
+    SNOW_FALL_SLIGHT(71, "snow_light"),
+    SNOW_FALL_MODERATE(73, "snow"),
+    SNOW_FALL_HEAVY(75, "snow_heavy"),
+    SNOW_GRAINS(77, "snow"),
+    RAIN_SHOWERS_SLIGHT(80, "rain_light"),
+    RAIN_SHOWERS_MODERATE(81, "rain"),
+    RAIN_SHOWERS_VIOLENT(82, "rain_heavy"),
+    SNOW_SHOWERS_SLIGHT(85, "snow_light"),
+    SNOW_SHOWERS_HEAVY(86, "snow_heavy"),
+    THUNDERSTORM_SLIGHT_MODERATE(95, "tstorm"),
+    THUNDERSTORM_HAIL_SLIGHT(96, "tstorm"),
+    THUNDERSTORM_HAIL_HEAVY(99, "tstorm")
+}
+
+// Função auxiliar para procurar rapidamente o weather code
+fun getWeatherCodeMap(): Map<Int, WMO_WeatherCode> {
+    val map = HashMap<Int, WMO_WeatherCode>()
+
+    WMO_WeatherCode.values().forEach {
+        map[it.code] = it
+    }
+
+    return map
+}

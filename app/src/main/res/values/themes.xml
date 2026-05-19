@@ -1,0 +1,24 @@
+<resources>
+
+    <style name="Theme.Base" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/black</item>
+    </style>
+
+    <style name="Theme_Day" parent="Theme.Base">
+        <item name="android:windowBackground">@drawable/sunny_bg</item>
+    </style>
+
+    <style name="Theme_Night" parent="Theme.Base">
+        <item name="android:windowBackground">@drawable/night_bg</item>
+    </style>
+
+    <style name="Theme_Day_Land" parent="Theme.Base">
+        <item name="android:windowBackground">@drawable/sunny_bg_land</item>
+    </style>
+
+    <style name="Theme_Night_Land" parent="Theme.Base">
+        <item name="android:windowBackground">@drawable/night_bg_land</item>
+    </style>
+
+</resources>

@@ -1,0 +1,6 @@
+<resources>
+    <color name="labelBg">#884D3FA3</color>
+    <color name="valueBg">#88FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
