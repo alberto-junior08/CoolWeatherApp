@@ -1,4 +1,5 @@
 package com.example.coolweatherapp
+//Define as classes que representam os dados recebidos da API.
 
 // Classe principal da resposta da API
 data class WeatherData(
